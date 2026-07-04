@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal UKOM Kementerian Keuangan — Paket B</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F3EEE1;
+    --paper-dark:#E8E0CC;
+    --ink:#1E2A3A;
+    --navy:#152238;
+    --navy-2:#22375A;
+    --gold:#A9812F;
+    --gold-light:#C9A75C;
+    --stamp-red:#8C2F2B;
+    --stamp-green:#2F5D45;
+    --line:#C9BFA4;
+    --card:#FBF8F0;
+    --shadow: 0 10px 30px rgba(21,34,56,0.12);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #2a3d5f 0%, transparent 60%),
+      var(--paper);
+    background-attachment:fixed;
+    color:var(--ink);
+    font-family:'IBM Plex Sans', sans-serif;
+    min-height:100vh;
+    padding-bottom:60px;
+  }
+  header.masthead{
+    background:linear-gradient(180deg, var(--navy) 0%, var(--navy-2) 100%);
+    color:#EFE9D8;
+    padding:36px 20px 30px;
+    border-bottom:6px solid var(--gold);
+    position:relative;
+    overflow:hidden;
+  }
+  header.masthead::after{
+    content:"";
+    position:absolute; inset:0;
+    background-image: radial-gradient(circle at 90% 20%, rgba(201,167,92,0.15), transparent 40%);
+    pointer-events:none;
+  }
+  .masthead-inner{
+    max-width:880px;
+    margin:0 auto;
+    position:relative;
+  }
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    font-size:11px;
+    color:var(--gold-light);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:10px;
+  }
+  .eyebrow .rule{flex:1;height:1px;background:rgba(201,167,92,0.4);}
+  h1.title{
+    font-family:'Fraunces', serif;
+    font-weight:700;
+    font-size:clamp(26px, 4.4vw, 40px);
+    line-height:1.15;
+    margin:0 0 10px;
+  }
+  .subtitle{
+    font-size:14.5px;
+    color:#CBD3E0;
+    max-width:640px;
+    line-height:1.55;
+  }
+  .badge-row{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-top:18px;
+  }
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    padding:5px 10px;
+    border:1px solid rgba(201,167,92,0.45);
+    border-radius:3px;
+    color:#EFE9D8;
+    background:rgba(255,255,255,0.03);
+  }
+
+  main{
+    max-width:880px;
+    margin:0 auto;
+    padding:0 20px;
+  }
+
+  .setup-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    box-shadow:var(--shadow);
+    margin-top:-22px;
+    padding:26px 24px 24px;
+    position:relative;
+  }
+  .setup-card h2{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    margin:0 0 4px;
+    color:var(--navy);
+  }
+  .setup-card p.hint{
+    font-size:13px;
+    color:#5b5342;
+    margin:0 0 18px;
+  }
+  .rumpun-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+    gap:10px;
+    margin-bottom:20px;
+  }
+  .rumpun-chip{
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:3px;
+    padding:11px 13px;
+    cursor:pointer;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13.5px;
+    transition:all .15s ease;
+    text-align:left;
+  }
+  .rumpun-chip:hover{border-color:var(--gold); background:#FFFCF3;}
+  .rumpun-chip.active{
+    background:var(--navy);
+    color:#F3EEE1;
+    border-color:var(--navy);
+  }
+  .rumpun-chip .count{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    opacity:.75;
+  }
+  .start-row{
+    display:flex; gap:12px; align-items:center; flex-wrap:wrap;
+    padding-top:6px;
+    border-top:1px dashed var(--line);
+    margin-top:4px;
+  }
+  .btn{
+    font-family:'IBM Plex Sans', sans-serif;
+    font-weight:600;
+    font-size:14px;
+    padding:12px 22px;
+    border-radius:3px;
+    border:none;
+    cursor:pointer;
+    transition:transform .1s ease, box-shadow .15s ease;
+  }
+  .btn:active{transform:translateY(1px);}
+  .btn-primary{
+    background:var(--gold);
+    color:#1E1706;
+    box-shadow:0 4px 0 #7d611f;
+  }
+  .btn-primary:hover{background:var(--gold-light);}
+  .btn-ghost{
+    background:transparent;
+    border:1px solid var(--line);
+    color:var(--navy);
+  }
+  .btn-ghost:hover{border-color:var(--navy);}
+  .select-total{
+    font-size:13px; color:#5b5342; font-family:'IBM Plex Mono', monospace;
+  }
+
+  .quiz-wrap{display:none;}
+  .quiz-topbar{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:-22px;
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px 4px 0 0;
+    padding:14px 20px;
+    box-shadow:var(--shadow);
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12px;
+    color:#5b5342;
+    flex-wrap:wrap;
+    gap:8px;
+  }
+  .progress-track{
+    height:6px;
+    background:var(--paper-dark);
+    border-left:1px solid var(--line);
+    border-right:1px solid var(--line);
+  }
+  .progress-fill{
+    height:100%;
+    background:linear-gradient(90deg, var(--gold), var(--gold-light));
+    width:0%;
+    transition:width .3s ease;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-top:none;
+    border-radius:0 0 4px 4px;
+    box-shadow:var(--shadow);
+    padding:26px 24px 22px;
+  }
+  .q-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:.06em;
+    text-transform:uppercase;
+    color:var(--navy);
+    background:#EADFC0;
+    border:1px solid var(--gold);
+    padding:4px 9px;
+    border-radius:2px;
+    margin-bottom:14px;
+  }
+  .q-text{
+    font-family:'Fraunces', serif;
+    font-size:19px;
+    line-height:1.5;
+    color:var(--ink);
+    margin:0 0 20px;
+  }
+  .options{display:flex; flex-direction:column; gap:10px;}
+  .option{
+    display:flex; gap:12px; align-items:flex-start;
+    text-align:left;
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:3px;
+    padding:13px 14px;
+    cursor:pointer;
+    font-size:14.5px;
+    line-height:1.5;
+    transition:all .12s ease;
+    width:100%;
+  }
+  .option:hover:not(.locked){border-color:var(--navy); background:#FCFAF2;}
+  .option .letter{
+    font-family:'IBM Plex Mono', monospace;
+    font-weight:600;
+    font-size:13px;
+    width:24px; height:24px; flex:0 0 24px;
+    border:1px solid var(--line);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    color:var(--navy);
+  }
+  .option.correct{
+    border-color:var(--stamp-green);
+    background:#EAF3EC;
+  }
+  .option.correct .letter{background:var(--stamp-green); color:#fff; border-color:var(--stamp-green);}
+  .option.wrong{
+    border-color:var(--stamp-red);
+    background:#F7E9E8;
+  }
+  .option.wrong .letter{background:var(--stamp-red); color:#fff; border-color:var(--stamp-red);}
+  .option.locked{cursor:default;}
+  .option.dim{opacity:.55;}
+
+  .explain{
+    margin-top:18px;
+    padding:14px 16px;
+    border-left:3px solid var(--gold);
+    background:#FBF3DF;
+    font-size:13.5px;
+    line-height:1.6;
+    border-radius:0 3px 3px 0;
+    display:none;
+  }
+  .explain b{color:var(--navy);}
+  .explain.show{display:block;}
+
+  .nav-row{
+    display:flex; justify-content:space-between; align-items:center;
+    margin-top:22px;
+    gap:10px;
+    flex-wrap:wrap;
+  }
+  .nav-left{display:flex; gap:8px;}
+
+  .result-wrap{display:none;}
+  .result-card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:4px;
+    box-shadow:var(--shadow);
+    margin-top:-22px;
+    padding:30px 26px;
+    text-align:center;
+  }
+  .stamp{
+    width:120px;height:120px;
+    border:4px solid var(--stamp-red);
+    border-radius:50%;
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;
+    margin:0 auto 18px;
+    transform:rotate(-8deg);
+    color:var(--stamp-red);
+    font-family:'IBM Plex Mono', monospace;
+  }
+  .stamp .num{font-size:30px; font-weight:700; line-height:1;}
+  .stamp .lbl{font-size:9px; letter-spacing:.1em; text-transform:uppercase; margin-top:4px;}
+  .result-card h2{
+    font-family:'Fraunces', serif;
+    font-size:24px;
+    color:var(--navy);
+    margin:0 0 6px;
+  }
+  .result-sub{color:#5b5342; font-size:13.5px; margin-bottom:24px;}
+  .breakdown{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:10px;
+    text-align:left;
+    margin-bottom:24px;
+  }
+  .bd-item{
+    border:1px solid var(--line);
+    background:#fff;
+    border-radius:3px;
+    padding:10px 12px;
+  }
+  .bd-item .bd-name{font-size:12.5px; font-weight:600; color:var(--navy); margin-bottom:6px; display:flex; justify-content:space-between;}
+  .bd-bar{height:6px; background:var(--paper-dark); border-radius:3px; overflow:hidden;}
+  .bd-bar-fill{height:100%; background:var(--stamp-green);}
+
+  footer.note{
+    max-width:880px; margin:26px auto 0; padding:0 20px;
+    font-size:11.5px; color:#8a8168; text-align:center; line-height:1.6;
+    font-family:'IBM Plex Mono', monospace;
+  }
+
+  @media (max-width:600px){
+    .q-text{font-size:17px;}
+    .setup-card, .card, .result-card{padding:20px 16px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="masthead-inner">
+    <div class="eyebrow">Sekretariat Jenderal &middot; Persiapan Ujian Kompetensi<span class="rule"></span>Paket B &middot; 100 Soal</div>
+    <h1 class="title">Bank Soal Uji Kompetensi<br>Kementerian Keuangan — Paket B</h1>
+    <p class="subtitle">Disusun dari rangkuman materi belajar internal &mdash; 10 rumpun soal pilihan ganda lengkap dengan kunci jawaban dan pembahasan. Media latihan mandiri, bukan representasi soal ujian resmi.</p>
+    <div class="badge-row" id="badgeRow"></div>
+  </div>
+</header>
+
+<main>
+
+  <section class="setup-card" id="setupScreen">
+    <h2>Pilih rumpun soal</h2>
+    <p class="hint">Kerjakan seluruh 100 soal, atau fokus pada rumpun tertentu untuk latihan bertahap. Klik opsi jawaban untuk langsung melihat kunci &amp; pembahasan.</p>
+    <div class="rumpun-grid" id="rumpunGrid"></div>
+    <div class="start-row">
+      <button class="btn btn-primary" id="startBtn">Mulai Latihan &rarr;</button>
+      <span class="select-total" id="selectTotal"></span>
+    </div>
+  </section>
+
+  <section class="quiz-wrap" id="quizWrap">
+    <div class="quiz-topbar">
+      <span id="topbarPos">Soal 1 / 100</span>
+      <span id="topbarCat">Rumpun: -</span>
+      <span id="topbarScore">Benar: 0</span>
+    </div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div class="card">
+      <span class="q-tag" id="qTag">RUMPUN</span>
+      <p class="q-text" id="qText">Pertanyaan...</p>
+      <div class="options" id="optionsWrap"></div>
+      <div class="explain" id="explainBox"></div>
+      <div class="nav-row">
+        <div class="nav-left">
+          <button class="btn btn-ghost" id="prevBtn">&larr; Sebelumnya</button>
+          <button class="btn btn-ghost" id="quitBtn">Kembali ke menu</button>
+        </div>
+        <button class="btn btn-primary" id="nextBtn" disabled>Selanjutnya &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="result-wrap" id="resultWrap">
+    <div class="result-card">
+      <div class="stamp"><span class="num" id="resultScore">0/0</span><span class="lbl">Skor Akhir</span></div>
+      <h2 id="resultTitle">Latihan Selesai</h2>
+      <p class="result-sub" id="resultSub"></p>
+      <div class="breakdown" id="breakdownGrid"></div>
+      <button class="btn btn-primary" id="retryBtn">Coba Rumpun Lain</button>
+    </div>
+  </section>
+
+</main>
+
+<footer class="note">
+  Media latihan mandiri &middot; Bukan representasi soal ujian resmi &middot; Materi mengacu pada rangkuman peraturan lingkup Kementerian Keuangan
+</footer>
+
+<script>
+const QUESTIONS = [{"cat": "Belanja", "q": "Berikut ini termasuk asas pengelolaan keuangan negara menurut UU No. 17 Tahun 2003, KECUALI...", "opts": ["Efisien dan ekonomis", "Transparan dan bertanggung jawab", "Sentralisasi penuh tanpa pengawasan", "Keadilan dan kepatutan"], "ans": 2, "exp": "Asas pengelolaan keuangan negara meliputi tertib, taat aturan, efisien, ekonomis, efektif, transparan, bertanggung jawab, dengan memperhatikan keadilan dan kepatutan — bukan sentralisasi penuh tanpa pengawasan.", "id": 1}, {"cat": "Belanja", "q": "APBN ditetapkan dengan Undang-Undang, sedangkan APBD ditetapkan dengan...", "opts": ["Peraturan Presiden", "Peraturan Daerah (Perda)", "Keputusan Gubernur", "Peraturan Menteri Keuangan"], "ans": 1, "exp": "UU 17/2003 mengatur APBN ditetapkan tiap tahun dengan Undang-Undang, sedangkan APBD ditetapkan dengan Peraturan Daerah (Perda).", "id": 2}, {"cat": "Belanja", "q": "Laporan Keuangan Pemerintah Pusat (LKPP) harus diperiksa BPK sebelum disampaikan ke DPR, paling lambat...", "opts": ["1 bulan setelah tahun anggaran berakhir", "3 bulan setelah tahun anggaran berakhir", "6 bulan setelah tahun anggaran berakhir", "1 tahun setelah tahun anggaran berakhir"], "ans": 2, "exp": "UU 17/2003 mengatur LKPP diperiksa BPK terlebih dahulu sebelum disampaikan kepada DPR, paling lambat 6 bulan setelah tahun anggaran berakhir.", "id": 3}, {"cat": "Belanja", "q": "Sasaran identifikasi efisiensi belanja menurut Inpres No. 1 Tahun 2025 mencakup hal-hal berikut, KECUALI...", "opts": ["Belanja operasional perkantoran", "Belanja perjalanan dinas", "Belanja pegawai", "Belanja pengadaan peralatan dan mesin"], "ans": 2, "exp": "Sasaran efisiensi mencakup belanja operasional perkantoran, pemeliharaan, perjalanan dinas, bantuan pemerintah, infrastruktur, dan pengadaan peralatan/mesin; belanja pegawai justru dikecualikan dari identifikasi efisiensi.", "id": 4}, {"cat": "Belanja", "q": "Berikut ini adalah sumber anggaran yang TIDAK diprioritaskan untuk efisiensi belanja menurut Inpres No. 1 Tahun 2025, KECUALI...", "opts": ["Anggaran bersumber pinjaman/hibah", "PNBP-BLU yang tidak disetor ke kas negara", "Dana underlying asset SBSN", "Belanja operasional perkantoran"], "ans": 3, "exp": "Yang dikecualikan dari prioritas efisiensi adalah anggaran dari pinjaman/hibah, PNBP-BLU (kecuali yang disetor ke kas negara), dan dana underlying asset SBSN — belanja operasional perkantoran justru menjadi salah satu sasaran efisiensi.", "id": 5}, {"cat": "Belanja", "q": "Perbedaan utama antara PMK No. 191/PMK.01/2017 dan PMK No. 222/PMK.01/2021 dalam manajemen risiko pengelolaan keuangan adalah...", "opts": ["Keduanya mengatur hal yang sama persis", "PMK 191/2017 berlaku internal Kemenkeu, sedangkan PMK 222/2021 diperluas ke seluruh Kementerian/Lembaga", "PMK 222/2021 hanya berlaku untuk BUMN", "PMK 191/2017 mengatur BMN, PMK 222/2021 mengatur SDM"], "ans": 1, "exp": "PMK 191/2017 mengatur manajemen risiko internal Kemenkeu, sedangkan PMK 222/2021 memperluas penerapannya ke seluruh Kementerian/Lembaga dalam konteks pengelolaan keuangan negara.", "id": 6}, {"cat": "Belanja", "q": "Siklus manajemen risiko pengelolaan keuangan negara menurut PMK No. 222/2021 dimulai dari...", "opts": ["Pemantauan risiko", "Penetapan konteks", "Evaluasi risiko", "Penanganan risiko"], "ans": 1, "exp": "Siklus manajemen risiko PMK 222/2021: penetapan konteks → identifikasi → analisis → evaluasi → penanganan → pemantauan & reviu risiko, terintegrasi dengan perencanaan & penganggaran K/L.", "id": 7}, {"cat": "Belanja", "q": "Jenjang unit akuntansi dan pelaporan keuangan Kementerian/Lembaga berjenjang dari satuan kerja hingga tingkat kementerian, urutannya adalah...", "opts": ["UAPA → UAPPA-E1 → UAPPA-W → UAKPA", "UAKPA → UAPPA-W → UAPPA-E1 → UAPA", "UAPPA-W → UAKPA → UAPA → UAPPA-E1", "UAKPA → UAPA → UAPPA-W → UAPPA-E1"], "ans": 1, "exp": "Jenjang unit akuntansi berjenjang dari UAKPA (satuan kerja) → UAPPA-W (wilayah) → UAPPA-E1 (eselon I) → UAPA (Kementerian/Lembaga).", "id": 8}, {"cat": "Belanja", "q": "PMK No. 107 Tahun 2024 (omnibus) menyatukan beberapa peraturan sebelumnya, termasuk materi pelaporan keuangan yang sebelumnya diatur dalam...", "opts": ["PMK 177/2015 jo. PMK 222/2016", "PMK 115/2020", "PMK 181/2016", "PMK 83/2016"], "ans": 0, "exp": "PMK 107/2024 menyederhanakan proses bisnis penganggaran dan pelaporan yang sebelumnya diatur terpisah, termasuk materi pelaporan keuangan pemerintah pusat pada PMK 177/2015 jo. PMK 222/2016.", "id": 9}, {"cat": "Belanja", "q": "Forum yang melibatkan Kementerian Keuangan dan K/L dalam pembahasan penelaahan RKA-K/L sebagai bagian dari siklus penganggaran disebut...", "opts": ["Rapat Koordinasi Nasional", "Trilateral Meeting", "Forum Konsultasi Publik", "Rapat Dengar Pendapat"], "ans": 1, "exp": "Trilateral Meeting adalah forum pembahasan yang melibatkan Bappenas, Kementerian Keuangan, dan K/L dalam penelaahan RKA-K/L sebagai bagian dari siklus penganggaran menuju penetapan Pagu Anggaran/Alokasi Anggaran.", "id": 10}, {"cat": "Pendapatan Negara", "q": "Ruang lingkup Keuangan Negara menurut UU No. 17 Tahun 2003 turut mencakup kewajiban negara untuk...", "opts": ["Menyelenggarakan tugas layanan umum dan membayar tagihan pihak ketiga", "Membentuk partai politik", "Mengelola perusahaan swasta", "Menentukan kurs mata uang asing secara sepihak"], "ans": 0, "exp": "Ruang lingkup Keuangan Negara mencakup hak memungut pajak/mencetak uang/pinjaman, serta kewajiban negara menyelenggarakan tugas layanan umum dan membayar tagihan pihak ketiga.", "id": 11}, {"cat": "Pendapatan Negara", "q": "Berdasarkan PP No. 10 Tahun 2011, sumber pinjaman luar negeri pemerintah dapat berasal dari hal-hal berikut, KECUALI...", "opts": ["Negara asing (bilateral)", "Lembaga keuangan multilateral", "Penerbitan surat utang negara di pasar internasional", "Sumbangan pribadi warga negara asing"], "ans": 3, "exp": "Sumber pinjaman luar negeri menurut PP 10/2011 meliputi negara asing (bilateral), lembaga multilateral, lembaga keuangan asing, kreditor swasta asing, atau penerbitan surat utang negara di pasar internasional — bukan sumbangan pribadi warga negara asing.", "id": 12}, {"cat": "Pendapatan Negara", "q": "Berdasarkan PP No. 10 Tahun 2011, setiap perjanjian pinjaman luar negeri atau hibah wajib disampaikan salinannya kepada...", "opts": ["DPR", "Badan Pemeriksa Keuangan (BPK)", "Mahkamah Agung", "Bank Indonesia"], "ans": 1, "exp": "PP 10/2011 mewajibkan salinan perjanjian pinjaman luar negeri/hibah disampaikan kepada BPK sebagai bagian dari akuntabilitas pengelolaan pinjaman dan hibah.", "id": 13}, {"cat": "Pendapatan Negara", "q": "Salah satu substansi penting UU No. 4 Tahun 2023 (UU P2SK) terkait sektor asuransi adalah...", "opts": ["Menghapus kewajiban laporan keuangan perusahaan asuransi", "Memperkuat program penjaminan polis asuransi mirip skema LPS untuk perbankan", "Melarang produk asuransi jiwa", "Menyerahkan pengawasan asuransi sepenuhnya ke swasta"], "ans": 1, "exp": "UU P2SK memperkuat program penjaminan polis asuransi (skema baru) yang mirip dengan skema penjaminan simpanan LPS untuk sektor perbankan.", "id": 14}, {"cat": "Pendapatan Negara", "q": "Komite Stabilitas Sistem Keuangan (KSSK) menurut UU No. 9 Tahun 2016 beranggotakan pihak-pihak berikut, KECUALI...", "opts": ["Menteri Keuangan sebagai koordinator", "Gubernur Bank Indonesia", "Ketua Dewan Komisioner OJK", "Ketua Mahkamah Agung"], "ans": 3, "exp": "KSSK beranggotakan Menteri Keuangan (koordinator, hak suara), Gubernur BI (hak suara), Ketua DK OJK (hak suara), dan Ketua DK LPS (tanpa hak suara) — Ketua Mahkamah Agung bukan anggota KSSK.", "id": 15}, {"cat": "Pendapatan Negara", "q": "Salah satu opsi sumber pendanaan penanganan krisis sistem keuangan menurut UU No. 9 Tahun 2016 adalah penggunaan APBN sebagai...", "opts": ["Sumber utama tanpa syarat", "Upaya terakhir (fiscal backstop) dengan persetujuan DPR", "Dana yang tidak memerlukan pertanggungjawaban", "Sumber yang dilarang sama sekali"], "ans": 1, "exp": "UU 9/2016 memungkinkan penggunaan APBN sebagai upaya terakhir (fiscal backstop) dalam penanganan krisis sistem keuangan, dengan persetujuan DPR.", "id": 16}, {"cat": "Pendapatan Negara", "q": "Berdasarkan PP No. 99 Tahun 2013, Aset Dana Jaminan Sosial (DJS) BPJS Ketenagakerjaan bersumber dari...", "opts": ["Modal awal Pemerintah", "Iuran peserta dan hasil pengembangannya", "Hibah luar negeri", "Penjualan saham BPJS"], "ans": 1, "exp": "Aset DJS bersumber dari iuran peserta dan hasil pengembangannya, khusus digunakan untuk pembayaran manfaat dan biaya operasional program — berbeda dengan Aset BPJS yang berasal dari modal awal Pemerintah.", "id": 17}, {"cat": "Pendapatan Negara", "q": "Prinsip pengelolaan investasi Dana Jaminan Sosial (DJS) menurut PP No. 99 Tahun 2013 adalah...", "opts": ["Berisiko tinggi demi keuntungan maksimal", "Aman, likuid, dan hasil optimal", "Hanya boleh disimpan dalam bentuk tunai", "Bebas tanpa batasan risiko"], "ans": 1, "exp": "Prinsip pengelolaan investasi DJS adalah aman, likuid, dan menghasilkan hasil optimal, dengan mengutamakan kepentingan peserta.", "id": 18}, {"cat": "Pendapatan Negara", "q": "Administrasi hibah langsung mewajibkan adanya perjanjian hibah; apabila tidak ada perjanjian tertulis, maka...", "opts": ["Hibah dianggap tidak sah", "Tetap harus ada dokumen lain yang menyatakan pemberian hibah sebagai dasar administrasi", "Hibah otomatis menjadi milik pribadi pejabat", "Tidak diperlukan dokumen apapun"], "ans": 1, "exp": "PMK 99/2017 mengatur bahwa jika tidak ada perjanjian hibah langsung tertulis, tetap harus ada dokumen lain yang menyatakan pemberian hibah sebagai dasar administrasi pengelolaannya.", "id": 19}, {"cat": "Pendapatan Negara", "q": "Bagian pada Biro Hukum Setjen yang memberikan legal opinion atas penerbitan Surat Berharga Negara dan pinjaman luar negeri adalah...", "opts": ["Bagian Hukum Pengelolaan Pembiayaan dan PNBP", "Bagian Hukum Sumber Daya Aparatur", "Bagian Hukum Pajak, Kepabeanan, Cukai & Evaluasi Regulasi", "Bagian Hukum Sektor Keuangan & Perjanjian"], "ans": 0, "exp": "Bagian Hukum Pengelolaan Pembiayaan dan PNBP pada Biro Hukum bertugas memberikan legal opinion atas penerbitan Surat Berharga Negara dan pinjaman luar negeri.", "id": 20}, {"cat": "Pengelolaan Aset", "q": "Barang Milik Daerah (BMD) menurut PP No. 27 Tahun 2014 jo. PP No. 28 Tahun 2020 didefinisikan sebagai...", "opts": ["Semua barang yang dibeli/diperoleh atas beban APBD", "Semua barang milik BUMD", "Barang yang dibeli dari dana hibah luar negeri saja", "Barang milik individu pejabat daerah"], "ans": 0, "exp": "Sejalan dengan definisi BMN, BMD adalah semua barang yang dibeli atau diperoleh atas beban APBD atau perolehan lain yang sah.", "id": 21}, {"cat": "Pengelolaan Aset", "q": "Objek pengawasan dan pengendalian BMN menurut PMK No. 207/2021 mencakup...", "opts": ["Hanya BMN yang sudah ditetapkan status penggunaannya", "Hanya BMN yang belum ditetapkan status penggunaannya", "Seluruh BMN, baik yang sudah maupun belum ditetapkan status penggunaannya", "Hanya BMN berupa tanah dan bangunan"], "ans": 2, "exp": "Objek pengawasan & pengendalian BMN mencakup seluruh BMN, baik yang sudah maupun belum ditetapkan status penggunaannya.", "id": 22}, {"cat": "Pengelolaan Aset", "q": "Bentuk kegiatan pengawasan dan pengendalian BMN menurut PMK No. 207/2021 adalah...", "opts": ["Penjualan dan penghapusan", "Pemantauan dan penertiban", "Pemusnahan dan pemindahtanganan", "Penilaian dan pengadaan"], "ans": 1, "exp": "Bentuk kegiatan pengawasan & pengendalian BMN adalah pemantauan dan penertiban, termasuk tindak lanjut atas temuan pemeriksaan BPK/APIP terkait BMN.", "id": 23}, {"cat": "Pengelolaan Aset", "q": "Ketentuan mengenai Bantuan Pemerintah Yang Belum Ditetapkan Statusnya (BPYBDS) diatur dalam regulasi penatausahaan BMN, yaitu...", "opts": ["PMK 181/PMK.06/2016", "PMK 115/2020", "PMK 83/2016", "PMK 40/2024"], "ans": 0, "exp": "PMK 181/2016 tentang Penatausahaan BMN memuat ketentuan khusus mengenai Bantuan Pemerintah Yang Belum Ditetapkan Statusnya (BPYBDS) sebagai bagian dari pedoman akuntansi BMN.", "id": 24}, {"cat": "Pengelolaan Aset", "q": "Kegiatan pendataan fisik BMN secara berkala, termasuk sensus BMN, merupakan bagian dari kegiatan...", "opts": ["Pembukuan", "Inventarisasi", "Pelaporan", "Penilaian"], "ans": 1, "exp": "Inventarisasi adalah kegiatan pendataan fisik BMN, termasuk sensus BMN berkala, sebagai bagian dari penatausahaan BMN menurut PMK 181/2016.", "id": 25}, {"cat": "Pengelolaan Aset", "q": "Tujuan dilakukannya pemutakhiran dan rekonsiliasi data BMN antara unit akuntansi barang dan unit akuntansi keuangan adalah...", "opts": ["Agar Neraca (Laporan Keuangan) dan Laporan BMN sinkron", "Untuk mempercepat proses pemindahtanganan", "Untuk menghindari kewajiban pelaporan", "Agar BMN dapat langsung dijual tanpa izin"], "ans": 0, "exp": "Pemutakhiran dan rekonsiliasi data BMN bertujuan agar data Neraca (Laporan Keuangan) dan Laporan BMN sinkron dan konsisten.", "id": 26}, {"cat": "Pengelolaan Aset", "q": "PMK No. 181/PMK.06/2016 tentang Penatausahaan BMN juga memuat bab tersendiri mengenai...", "opts": ["Sanksi atas kelalaian penatausahaan BMN", "Tata cara pemilihan Presiden", "Pengelolaan pajak penghasilan", "Pengangkatan hakim pajak"], "ans": 0, "exp": "PMK 181/2016 memuat bab tersendiri tentang sanksi atas kelalaian penatausahaan BMN sebagai bentuk penegakan tertib administrasi.", "id": 27}, {"cat": "Pengelolaan Aset", "q": "Dalam proses pemanfaatan BMN, penyerahan objek/berita acara pemanfaatan harus dilakukan paling lama...", "opts": ["3 hari kerja", "7 hari kerja", "14 hari kerja", "30 hari kerja"], "ans": 1, "exp": "PMK 115/2020 mengatur batas waktu administratif penyerahan objek/berita acara pemanfaatan BMN paling lama 7 hari kerja.", "id": 28}, {"cat": "Pengelolaan Aset", "q": "Jangka waktu pengajuan permohonan Kerja Sama Penyediaan Infrastruktur (KSPI) diatur paling lama...", "opts": ["1 bulan", "3 bulan", "6 bulan", "1 tahun"], "ans": 2, "exp": "Permohonan KSPI diatur dengan jangka waktu pengajuan paling lama 6 bulan sebagai bagian dari prosedur administratif pemanfaatan BMN.", "id": 29}, {"cat": "Pengelolaan Aset", "q": "KMK No. 334/KMK.01/2021 tentang Pengelolaan BMN di Lingkungan Kementerian Keuangan berfungsi sebagai...", "opts": ["Peraturan yang berlaku umum bagi seluruh K/L", "Juknis internal yang menerjemahkan PMK-PMK pengelolaan BMN ke prosedur kerja harian khusus Kemenkeu", "Pengganti PP 27/2014", "Dasar hukum tertinggi pengelolaan BMN nasional"], "ans": 1, "exp": "KMK 334/2021 adalah pedoman internal (bukan berlaku umum) yang menerjemahkan seluruh PMK pengelolaan BMN ke dalam prosedur kerja harian khusus bagi satker-satker Kemenkeu.", "id": 30}, {"cat": "SDM", "q": "Grand Design Manajemen Karier Kemenkeu (PMK No. 224/2020) dibangun di atas 3 pilar, yaitu Rencana Pengembangan Karier, Pelaksanaan Pengembangan Karier, dan...", "opts": ["Pemantauan dan Evaluasi", "Rekrutmen Eksternal", "Pemberhentian Pegawai", "Audit Keuangan"], "ans": 0, "exp": "3 pilar Grand Design Manajemen Karier: (1) Rencana Pengembangan Karier, (2) Pelaksanaan Pengembangan Karier (Pola Karier), dan (3) Pemantauan & Evaluasi.", "id": 31}, {"cat": "SDM", "q": "Tahap karier pegawai Kemenkeu yang disebut \"Masa Branding\" berlangsung pada...", "opts": ["Tahun pertama (Y1)", "Tahun kedua hingga ketiga (Y2-3)", "Tahun keempat dan seterusnya (Y4 dst)", "Satu tahun sebelum pensiun (Y-1)"], "ans": 1, "exp": "Tahap karier terdiri dari Masa Percobaan (Y1) → Masa Branding (Y2-3) → Pengembangan Karier (Y4 dst) → Menjelang Pensiun (Y-1).", "id": 32}, {"cat": "SDM", "q": "Rasio minimal jumlah calon Talenta yang harus dicalonkan untuk satu Jabatan Target Promosi dalam Manajemen Talenta (PMK No. 38/2025) adalah...", "opts": ["1 Talenta", "2 Talenta", "3 Talenta", "5 Talenta"], "ans": 2, "exp": "Analisis Rasio dalam Manajemen Talenta menetapkan minimal 3 Talenta dicalonkan untuk setiap 1 Jabatan Target Promosi.", "id": 33}, {"cat": "SDM", "q": "Kategori Talenta yang dikeluarkan dari status Talenta karena hukuman disiplin, proses pemeriksaan fraud, atau mengundurkan diri disebut...", "opts": ["Talenta Terpilih", "Talenta Ready", "Talenta Exit", "Talenta Cadangan"], "ans": 2, "exp": "Talenta Exit adalah kategori talenta yang dikeluarkan karena berbagai sebab, antara lain hukuman disiplin, proses pemeriksaan fraud/pidana, mengundurkan diri, atau pindah instansi.", "id": 34}, {"cat": "SDM", "q": "Rumus Nilai Hasil Kerja (NHK) dalam manajemen kinerja pegawai Kemenkeu adalah...", "opts": ["NHK = HKU saja", "NHK = (bobot K3 × HKU) + HKT", "NHK = HKT − HKU", "NHK = rata-rata HKU dan HKT tanpa pembobotan"], "ans": 1, "exp": "NHK dihitung dengan rumus (bobot K3 × Hasil Kerja Utama/HKU) + Hasil Kerja Tambahan (HKT), dengan HKU maksimal 105 dan HKT maksimal 15.", "id": 35}, {"cat": "SDM", "q": "Kriteria indikator kinerja individu (IKI) yang baik menurut prinsip SMART-C mencakup unsur berikut, KECUALI...", "opts": ["Specific", "Measurable", "Competitive", "Time-bound"], "ans": 2, "exp": "Prinsip SMART-C terdiri dari Specific, Measurable, Agreeable, Realistic, Time-bound, dan Continuously Improved — bukan \"Competitive\".", "id": 36}, {"cat": "SDM", "q": "Apabila pegawai Tugas Belajar Dibiayai diberhentikan karena melanggar ketentuan (misalnya DO atau pindah kewarganegaraan), besaran ganti kerugian yang wajib dibayarkan adalah...", "opts": ["50% dari pembiayaan", "100% dari pembiayaan", "150% dari pembiayaan", "200% dari pembiayaan (ditambah gaji selama Tugas Belajar)"], "ans": 3, "exp": "PMK 34/2024 mengatur ganti kerugian bagi Tugas Belajar yang dihentikan (DO, hukdis sedang/berat, pidana, dsb.) sebesar 200% dari pembiayaan, ditambah gaji selama Tugas Belajar bagi kategori Diberhentikan.", "id": 37}, {"cat": "SDM", "q": "Penugasan pegawai aktif ke instansi/unit lain secara sementara untuk pengayaan pengalaman dan kompetensi disebut...", "opts": ["Mutasi", "Secondment (Detasering)", "Tugas Belajar", "Cuti di Luar Tanggungan Negara"], "ans": 1, "exp": "Secondment (Detasering), diatur KMK 620/2020, adalah penugasan pegawai aktif ke instansi/unit lain sementara untuk pengayaan pengalaman & kompetensi, baik internal maupun eksternal Kemenkeu.", "id": 38}, {"cat": "SDM", "q": "Kemenkeu menerapkan strategi perencanaan SDM \"Negative Growth\" dengan target komposisi Core-Support sebesar...", "opts": ["50:50", "60:40", "70:30", "90:10"], "ans": 2, "exp": "Target komposisi Core-Support Kemenkeu adalah 70:30 (PMK 77/2020 jo. 78/2021), dengan realisasi mencapai 73,1:26,9.", "id": 39}, {"cat": "SDM", "q": "Jaminan Kecelakaan Kerja (JKK) bagi ASN dikenakan iuran sebesar...", "opts": ["0,24% dari gaji", "0,72% dari gaji", "1% dari gaji", "5% dari gaji"], "ans": 0, "exp": "JKK dikenakan iuran 0,24% dari gaji, dengan manfaat perawatan, santunan, tunjangan cacat, hingga santunan kematian kerja — berbeda dengan JKM yang iurannya 0,72%.", "id": 40}, {"cat": "SDM", "q": "Manfaat beasiswa bagi anak pegawai yang meninggal dalam program Jaminan Kematian (JKM) diberikan maksimal untuk...", "opts": ["1 anak", "2 anak", "3 anak", "Tidak ada batasan jumlah anak"], "ans": 1, "exp": "JKM memberikan manfaat beasiswa sebesar Rp15 juta per anak, dengan batasan maksimal 2 anak.", "id": 41}, {"cat": "Pengendalian Internal", "q": "Berikut ini adalah contoh gratifikasi yang TIDAK wajib dilaporkan karena termasuk kategori pengecualian, KECUALI...", "opts": ["Pemberian antar rekan kerja maksimal Rp300 ribu/pemberian", "Hadiah kejuaraan dengan biaya sendiri", "Suap terkait pengurusan proyek yang berhubungan dengan jabatan", "Karangan bunga ucapan"], "ans": 2, "exp": "Suap terkait pengurusan proyek yang berhubungan dengan jabatan justru wajib dilaporkan karena berlawanan dengan kewajiban/tugas — bukan termasuk kategori pengecualian.", "id": 42}, {"cat": "Pengendalian Internal", "q": "Berdasarkan Pasal 17 pengaturan gratifikasi, pelapor gratifikasi dapat memohon kepemilikan objek gratifikasi dengan cara...", "opts": ["Menyerahkannya ke pihak ketiga", "Mengganti sejumlah uang senilai barang, jika disetujui pimpinan KPK", "Menjualnya secara langsung", "Menyimpannya tanpa batas waktu"], "ans": 1, "exp": "Pasal 17 mengatur kompensasi: pelapor dapat memohon kepemilikan objek gratifikasi dengan mengganti sejumlah uang senilai barang tersebut, jika disetujui oleh pimpinan KPK.", "id": 43}, {"cat": "Pengendalian Internal", "q": "Tahapan penanganan laporan gratifikasi meliputi Verifikasi, Analisis, dan Penetapan Status, dengan batas waktu masing-masing tahap paling lama...", "opts": ["5 hari kerja", "10 hari kerja", "15 hari kerja", "30 hari kerja"], "ans": 1, "exp": "Setiap tahap penanganan laporan gratifikasi (Verifikasi, Analisis, Penetapan Status) memiliki batas waktu maksimal 10 hari kerja.", "id": 44}, {"cat": "Pengendalian Internal", "q": "Ruang lingkup pegawai yang tunduk pada pedoman penanganan benturan kepentingan (KMK No. 475/2023) meliputi...", "opts": ["Hanya PNS", "CPNS, PNS, PPPK, dan penerima gaji dari keuangan negara di Kemenkeu", "Hanya pejabat Eselon I", "Hanya pegawai BLU"], "ans": 1, "exp": "Ruang lingkup pegawai dalam pedoman benturan kepentingan mencakup CPNS, PNS, PPPK, serta penerima gaji dari keuangan negara di lingkungan Kemenkeu.", "id": 45}, {"cat": "Pengendalian Internal", "q": "Berikut ini contoh usaha yang dilarang dimiliki/dikuasai pegawai karena berpotensi menimbulkan benturan kepentingan, KECUALI...", "opts": ["Konsultan pajak", "Jasa trucking/shipping", "Usaha katering", "Investasi reksa dana melalui aplikasi resmi"], "ans": 3, "exp": "Usaha yang dilarang karena berpotensi benturan kepentingan misalnya konsultan pajak, jasa trucking/shipping, dan katering; investasi umum seperti reksa dana melalui aplikasi resmi bukan termasuk larangan karena tidak berkaitan langsung dengan jabatan.", "id": 46}, {"cat": "Pengendalian Internal", "q": "Verifikasi atas dugaan pelanggaran Etik Dewan Pengawas/Dewan Komisaris (KMK No. 85/2021) oleh Atasan Langsung dilakukan paling lama...", "opts": ["3 hari kerja", "5 hari kerja", "10 hari kerja", "14 hari kerja"], "ans": 0, "exp": "Verifikasi oleh Atasan Langsung (Atsung) atas dugaan pelanggaran etik Dewas/Dekom dilakukan paling lama 3 hari kerja, sedangkan oleh Setjen paling lama 5 hari kerja.", "id": 47}, {"cat": "Pengendalian Internal", "q": "Dalam SPIT 2025, tanggung jawab pegawai pada Lini Pertama mencakup hal-hal berikut, KECUALI...", "opts": ["Mengingatkan indikasi pelanggaran", "Melaporkan dugaan pelanggaran", "Memahami visi pimpinan", "Melakukan investigasi independen atas dugaan fraud"], "ans": 3, "exp": "Tanggung jawab pegawai di Lini Pertama meliputi memahami visi pimpinan, mengingatkan indikasi pelanggaran, dan melaporkan dugaan pelanggaran — investigasi independen adalah peran Lini Ketiga (Itjen).", "id": 48}, {"cat": "Pengendalian Internal", "q": "Dalam Fraud Triangle, unsur \"Rationalisation\" tercermin dari perilaku berikut...", "opts": ["Kesulitan keuangan pribadi", "Normalisasi pelanggaran kode etik dan kurangnya role model", "Pengendalian internal yang lemah", "Trading in influence"], "ans": 1, "exp": "Rationalisation tercermin dari normalisasi pelanggaran kode etik, inkonsistensi penegakan hukuman disiplin, dan kurangnya role model — berbeda dengan Pressure (kesulitan keuangan) dan Opportunity (pengendalian lemah, trading in influence).", "id": 49}, {"cat": "Pengendalian Internal", "q": "Berdasarkan KMK No. 191/2025 tentang Pemulihan Integritas, pegawai dengan kategori Fraud tingkat Berat...", "opts": ["Dapat dipulihkan setelah 8 tahun", "Dapat dipulihkan setelah 10 tahun", "Tidak dapat dipulihkan", "Dapat dipulihkan setelah 3 tahun"], "ans": 2, "exp": "KMK 191/2025 mengatur masa pemulihan integritas berbeda per kategori: Fraud Ringan 8 tahun, Sedang 10 tahun, dan Fraud Berat tidak dapat dipulihkan.", "id": 50}, {"cat": "Pengendalian Internal", "q": "Upaya administratif atas hukuman disiplin berupa Keberatan diajukan ke PPK/atasan pejabat dengan jangka waktu pengajuan dan keputusan berturut-turut...", "opts": ["7 HK dan 14 HK", "14 HK dan 21 HK", "21 HK dan 30 HK", "30 HK dan 45 HK"], "ans": 1, "exp": "PP 79/2021 mengatur Keberatan diajukan dalam 14 hari kerja dengan keputusan diberikan dalam 21 hari kerja; sedangkan Banding Administratif ke BPASN diajukan 14 hari kerja dengan keputusan 65 hari kerja.", "id": 51}, {"cat": "Pengendalian Internal", "q": "Dalam konsep Three Lines of Defense penegakan disiplin pegawai, Lini Kedua diperankan oleh...", "opts": ["Atasan langsung (Atsung)", "Unit Kepatuhan Internal (UKI)", "Inspektorat Jenderal (Itjen)", "Menteri Keuangan"], "ans": 1, "exp": "Lini Pertama diperankan atasan/Atsung sebagai HR manager, Lini Kedua oleh UKI, dan Lini Ketiga oleh Itjen/SPI BLU sebagai advisor independen.", "id": 52}, {"cat": "Pengendalian Internal", "q": "Pembinaan sistem pengendalian internal terdiri dari tiga tahap, yaitu Preventif, Represif, dan...", "opts": ["Rehabilitatif", "Kompensatif", "Deduktif", "Kolaboratif"], "ans": 0, "exp": "Pembinaan sistem terdiri dari Preventif (mencegah sebelum terjadi), Represif (menghentikan & memberi sanksi), dan Rehabilitatif (memulihkan).", "id": 53}, {"cat": "Hukum", "q": "Struktur UU No. 17 Tahun 2003 mengatur hubungan keuangan pusat-daerah, pemerintah-bank sentral, dan perusahaan negara-daerah pada bagian...", "opts": ["Bab I-II", "Bab III-IV", "Bab V-VI", "Bab IX-X"], "ans": 2, "exp": "UU 17/2003 mengatur Hubungan Keuangan Pusat-Daerah/Pemerintah-Bank Sentral/Perusahaan Negara-Daerah pada Bab V-VI, sebelum Bab VII tentang Pelaksanaan APBN/APBD.", "id": 54}, {"cat": "Hukum", "q": "Definisi \"Perbendaharaan Negara\" menurut UU No. 1 Tahun 2004 adalah...", "opts": ["Hanya pengelolaan kas negara", "Pengelolaan dan pertanggungjawaban keuangan negara, termasuk investasi dan kekayaan yang dipisahkan, yang ditetapkan dalam APBN/APBD", "Pengelolaan pajak semata", "Pengawasan internal pemerintah saja"], "ans": 1, "exp": "UU 1/2004 mendefinisikan Perbendaharaan Negara sebagai pengelolaan dan pertanggungjawaban keuangan negara, termasuk investasi dan kekayaan yang dipisahkan, yang ditetapkan dalam APBN/APBD.", "id": 55}, {"cat": "Hukum", "q": "Pengaturan mengenai Pengelolaan Keuangan Badan Layanan Umum (BLU) dalam UU No. 1 Tahun 2004 terdapat pada...", "opts": ["Bab VII tentang BMN/D", "Bab XII", "Bab VIII tentang Larangan Penyitaan", "Bab II"], "ans": 1, "exp": "Pengelolaan Keuangan BLU diatur secara khusus dalam Bab XII UU 1/2004, memberikan fleksibilitas keuangan bagi instansi penyedia layanan publik.", "id": 56}, {"cat": "Hukum", "q": "Mekanisme penyelesaian kerugian negara/daerah yang melibatkan tanggung jawab bendahara diselesaikan melalui...", "opts": ["Tuntutan Ganti Rugi (TGR)/Majelis Tuntutan Perbendaharaan", "Gugatan perdata biasa", "Peradilan militer", "Mediasi internal tanpa dasar hukum"], "ans": 0, "exp": "UU 15/2004 dan UU 1/2004 mengatur penyelesaian kerugian negara melalui mekanisme Majelis Tuntutan Perbendaharaan/Tuntutan Ganti Rugi (TGR), di mana bendahara wajib mengganti kerugian akibat perbuatan melanggar hukum atau kelalaian.", "id": 57}, {"cat": "Hukum", "q": "Upaya hukum \"Gugatan\" terhadap pelaksanaan penagihan pajak atau keputusan lain, menurut UU No. 14 Tahun 2002, harus diajukan dalam jangka waktu...", "opts": ["3 bulan", "14 atau 30 hari sejak keputusan/pelaksanaan penagihan", "6 bulan", "1 tahun"], "ans": 1, "exp": "UU 14/2002 mengatur jangka waktu pengajuan Gugatan 14 atau 30 hari sejak keputusan/pelaksanaan penagihan, berbeda dengan Banding yang diajukan dalam 3 bulan sejak keputusan keberatan.", "id": 58}, {"cat": "Hukum", "q": "UU No. 20 Tahun 2023 tentang ASN memuat bab baru yang secara khusus mengatur...", "opts": ["Digitalisasi Manajemen ASN", "Pembentukan partai politik", "Hukum acara pidana", "Pengelolaan BUMN"], "ans": 0, "exp": "UU 20/2023 memuat Bab XI khusus tentang Digitalisasi Manajemen ASN, mengatur pemanfaatan teknologi dalam seluruh proses manajemen ASN.", "id": 59}, {"cat": "Hukum", "q": "Penyelesaian sengketa kepegawaian menurut UU No. 20 Tahun 2023 dilakukan melalui tahapan...", "opts": ["Langsung ke Mahkamah Konstitusi", "Upaya administratif ke instansi/atasan, kemudian ke PTUN jika tidak puas", "Hanya melalui mediasi internal tanpa upaya hukum lanjutan", "Langsung ke Kepolisian"], "ans": 1, "exp": "Penyelesaian sengketa kepegawaian dilakukan melalui upaya administratif ke instansi/atasan terlebih dahulu, kemudian dapat dilanjutkan ke Peradilan Tata Usaha Negara (PTUN) jika belum puas.", "id": 60}, {"cat": "Hukum", "q": "PermenPAN-RB No. 11 Tahun 2023 secara khusus mengatur Jabatan Fungsional di bidang keuangan negara, yaitu...", "opts": ["JF Penilai Pemerintah dan JF Pelelang", "JF Guru dan JF Dosen", "JF Dokter dan JF Perawat", "JF Auditor dan JF Peneliti"], "ans": 0, "exp": "PermenPAN-RB 11/2023 mengatur penyetaraan/pengaturan Jabatan Fungsional Penilai Pemerintah dan Jabatan Fungsional Pelelang di lingkungan Kemenkeu (khususnya DJKN).", "id": 61}, {"cat": "Hukum", "q": "Syarat menjadi Badan Layanan Umum (BLU) menurut PP No. 23 Tahun 2005 terdiri dari 3 aspek, yaitu substantif, teknis, dan...", "opts": ["Administratif", "Politik", "Militer", "Diplomatik"], "ans": 0, "exp": "Persyaratan menjadi BLU meliputi aspek substantif (jasa layanan umum), teknis (kinerja layanan/keuangan sehat), dan administratif (pola tata kelola, laporan keuangan, standar layanan minimal, laporan audit).", "id": 62}, {"cat": "Hukum", "q": "KUHP baru (UU No. 1 Tahun 2023) terdiri dari 2 Buku, yaitu Buku Kesatu tentang Ketentuan Umum dan Buku Kedua tentang...", "opts": ["Tindak Pidana", "Hukum Acara Perdata", "Hukum Tata Negara", "Hukum Administrasi"], "ans": 0, "exp": "KUHP baru terdiri dari Buku Kesatu (Ketentuan Umum: asas legalitas, pemidanaan, dsb.) dan Buku Kedua (Tindak Pidana, termasuk tindak pidana terhadap keuangan negara/perekonomian negara).", "id": 63}, {"cat": "Administrasi", "q": "Tujuan utama Pedoman Tata Naskah Dinas (PMK No. 164/2021) meliputi hal-hal berikut, KECUALI...", "opts": ["Kesamaan pengertian, bahasa, dan penafsiran", "Keterpaduan administrasi umum", "Komunikasi tertulis yang efektif-efisien", "Meningkatkan pendapatan negara dari denda administratif"], "ans": 3, "exp": "Tujuan Pedoman TND meliputi kesamaan pengertian/bahasa/penafsiran, keterpaduan administrasi umum, komunikasi tertulis efektif-efisien, kemudahan monitoring, serta efektivitas-efisiensi TND — bukan peningkatan pendapatan dari denda.", "id": 64}, {"cat": "Administrasi", "q": "Struktur PMK No. 164/2021 tentang Tata Naskah Dinas terdiri dari...", "opts": ["5 Bab", "8 Bab", "10 Bab", "12 Bab"], "ans": 1, "exp": "PMK 164/2021 terdiri dari 8 Bab: Ketentuan Umum, Penyusunan Naskah Dinas, Jenis & Format Naskah Dinas, Penanganan & Pengelolaan, Pemrosesan, Ketentuan Lain-lain, Ketentuan Peralihan, dan Ketentuan Penutup.", "id": 65}, {"cat": "Administrasi", "q": "Penyesuaian Petunjuk Pelaksanaan (Juklak) Tata Naskah Dinas unit yang lama terhadap PMK No. 164/2021 harus dilakukan paling lama...", "opts": ["6 bulan sejak PMK berlaku", "1 tahun sejak PMK berlaku", "2 tahun sejak PMK berlaku", "Tidak ada batas waktu"], "ans": 1, "exp": "Pasal 59 PMK 164/2021 mengatur penyesuaian Juklak TND lama dilakukan paling lama 1 tahun sejak PMK berlaku.", "id": 66}, {"cat": "Administrasi", "q": "Pihak yang berhak memperoleh bantuan hukum berdasarkan PMK No. 233/2022 meliputi...", "opts": ["Hanya pegawai aktif", "Pegawai, mantan pegawai, dan unit kerja terkait pelaksanaan tugas kedinasan", "Hanya pejabat Eselon I ke atas", "Masyarakat umum di luar Kemenkeu"], "ans": 1, "exp": "PMK 233/2022 mengatur bantuan hukum bagi pegawai, mantan pegawai, dan unit kerja yang menghadapi permasalahan hukum terkait pelaksanaan tugas kedinasan.", "id": 67}, {"cat": "Administrasi", "q": "Kegiatan pengelolaan JDIH Kemenkeu meliputi tahapan berikut, KECUALI...", "opts": ["Pengumpulan dan pengolahan dokumen hukum", "Penyimpanan dan pemeliharaan dokumen hukum", "Penyediaan akses dokumen hukum", "Penetapan sanksi pidana terhadap pelanggar hukum"], "ans": 3, "exp": "Kegiatan pengelolaan JDIH meliputi pengumpulan, pengolahan, penyimpanan, pemeliharaan, dan penyediaan akses dokumen hukum — bukan penetapan sanksi pidana.", "id": 68}, {"cat": "Administrasi", "q": "Pengaturan mengenai pelimpahan wewenang/mandat di lingkungan Kemenkeu diatur dalam...", "opts": ["PMK 164/2021", "PMK 182/2020 dan KMK 166/2025", "PMK 40/2024", "PMK 233/2022"], "ans": 1, "exp": "Pelimpahan wewenang/mandat di lingkungan Kemenkeu diatur dalam PMK 182/2020 dan KMK 166/2025, yang menjadi bagian cakupan kerja Biro Organisasi dan Ketatalaksanaan (Organta).", "id": 69}, {"cat": "Administrasi", "q": "Pengaturan mengenai penomoran dan cap dinas di lingkungan Kemenkeu diatur dalam...", "opts": ["KMK 59/2025", "KMK 334/2021", "PMK 115/2020", "PMK 181/2016"], "ans": 0, "exp": "KMK 59/2025 mengatur penomoran dan cap dinas, menjadi bagian dari cakupan kerja Biro Organisasi dan Ketatalaksanaan (Organta).", "id": 70}, {"cat": "Administrasi", "q": "Berdasarkan KMK No. 527/2022, RPMK/RKMK yang tidak masuk dalam Program Penyusunan dapat tetap diajukan dengan syarat...", "opts": ["Tanpa syarat apapun", "Mendapat izin prinsip Menteri, kecuali kategori Kumulatif Terbuka", "Harus menunggu periode Program berikutnya", "Hanya dapat diajukan oleh DPR"], "ans": 1, "exp": "RPMK/RKMK non-perencanaan dapat diajukan di luar Program Penyusunan dengan izin prinsip Menteri, kecuali untuk kategori Kumulatif Terbuka yang tidak memerlukan izin prinsip.", "id": 71}, {"cat": "Administrasi", "q": "Salah satu perubahan proses digitalisasi pembentukan peraturan (Before-After) menurut KMK No. 527/2022 adalah...", "opts": ["Penyuntingan naskah dilakukan sebelum tanda tangan Menteri (sebelumnya dilakukan sesudahnya)", "Penomoran dilakukan secara manual", "Distribusi salinan fisik diperbanyak", "Proses menjadi lebih lambat"], "ans": 0, "exp": "Digitalisasi mengubah proses penyuntingan naskah menjadi dilakukan sebelum penandatanganan Menteri (sebelumnya dilakukan sesudah TTD), selain tanda tangan & penomoran elektronik serta distribusi tanpa salinan fisik.", "id": 72}, {"cat": "Administrasi", "q": "Perbedaan tahapan pembentukan KMK dibandingkan PMK menurut KMK No. 527/2022 adalah...", "opts": ["KMK memerlukan harmonisasi Kumham dan persetujuan Presiden", "KMK tidak memerlukan harmonisasi Kumham maupun persetujuan Presiden", "KMK memerlukan persetujuan DPR", "Tidak ada perbedaan tahapan"], "ans": 1, "exp": "Tahapan pembentukan KMK serupa dengan PMK namun tanpa tahap harmonisasi dengan Kementerian Hukum dan HAM maupun persetujuan Presiden.", "id": 73}, {"cat": "OTL", "q": "Forum yang membahas Dialog Kinerja dan Risiko Organisasi (DKRO) dan dipimpin oleh Menteri/Wakil Menteri Keuangan secara triwulanan berada di bawah koordinasi...", "opts": ["Bagian Manajemen Kinerja dan Risiko (Rocankeu)", "Bagian Perbendaharaan (Rocankeu)", "Biro Hukum", "Biro Advokasi"], "ans": 0, "exp": "Bagian Manajemen Kinerja dan Risiko (MKR) Rocankeu mengoordinasikan DKRO yang dipimpin Menkeu/Wamenkeu secara triwulanan, menggunakan aplikasi Performa dan Incrima.", "id": 74}, {"cat": "OTL", "q": "Manajemen kinerja di lingkungan Kemenkeu telah menerapkan pendekatan Balanced Scorecard (BSC) sejak tahun...", "opts": ["2005", "2007", "2010", "2015"], "ans": 1, "exp": "Manajemen kinerja Kemenkeu berbasis BSC diterapkan sejak 2007, sedangkan manajemen risiko berbasis ISO 31000 diterapkan sejak 2008.", "id": 75}, {"cat": "OTL", "q": "Bagian pada Biro Hukum yang menangani hukum bidang SDM, organisasi/tata laksana, dan pengawasan internal adalah...", "opts": ["Bagian Hukum Sumber Daya Aparatur", "Bagian Hukum Sektor Keuangan & Perjanjian", "Bagian Hukum Pengelolaan Pembiayaan & PNBP", "Bagian Hukum Kekayaan Negara & Informasi Hukum"], "ans": 0, "exp": "Bagian Hukum Sumber Daya Aparatur pada Biro Hukum menangani hukum bidang SDM, organisasi/tata laksana, dan pengawasan internal.", "id": 76}, {"cat": "OTL", "q": "Biro Advokasi menyelenggarakan advokasi hukum melalui 5 kelompok fungsi, salah satunya adalah...", "opts": ["Pemberian Advokasi Hukum termasuk pemulihan aset negara", "Pengelolaan komunikasi krisis", "Penyusunan RKA-K/L", "Pengelolaan BMN"], "ans": 0, "exp": "Salah satu dari 5 kelompok fungsi Biro Advokasi adalah Pemberian Advokasi Hukum, mencakup penyelesaian sengketa, arbitrase, dan pemulihan aset negara.", "id": 77}, {"cat": "OTL", "q": "Lembaga Pengelola Dana Pendidikan (LPDP) dibentuk berdasarkan...", "opts": ["Perpres No. 111 Tahun 2021", "PMK No. 124 Tahun 2024", "UU No. 17 Tahun 2003", "PP No. 23 Tahun 2005"], "ans": 0, "exp": "LPDP dibentuk dan diatur berdasarkan Perpres No. 111 Tahun 2021, mengelola Dana Abadi di Bidang Pendidikan.", "id": 78}, {"cat": "OTL", "q": "Berikut ini adalah jenis Dana Abadi yang dikelola LPDP, KECUALI...", "opts": ["Dana Abadi Pendidikan (DAP)", "Dana Abadi Penelitian (DAPL)", "Dana Abadi Kesehatan (DAK)", "Dana Abadi Perguruan Tinggi (DAPT)"], "ans": 2, "exp": "LPDP mengelola 4 jenis Dana Abadi: DAP (Pendidikan), DAPL (Penelitian), DAKB (Kebudayaan), dan DAPT (Perguruan Tinggi) — tidak ada Dana Abadi Kesehatan.", "id": 79}, {"cat": "OTL", "q": "Struktur tata kelola LPDP secara berjenjang terdiri dari...", "opts": ["Dewan Penyantun → Dewan Pengawas → Direksi", "Direksi → Dewan Pengawas → Dewan Penyantun", "Hanya Direksi tanpa pengawasan", "Menteri Keuangan langsung mengelola tanpa struktur"], "ans": 0, "exp": "Tata kelola LPDP berjenjang: Dewan Penyantun (diketuai Menko PMK) → Dewan Pengawas (diketuai Sekjen Kemenkeu) → Direksi LPDP (pelaksana pengelolaan dana).", "id": 80}, {"cat": "OTL", "q": "Struktur organisasi Sekretariat Komite Pengawas Perpajakan (Setkomwasjak) mengalami penataan (delayering) melalui...", "opts": ["PMK 117/2018", "PMK 116/2024", "PMK 54/2008", "PMK 63/2016"], "ans": 1, "exp": "Struktur organisasi Setkomwasjak beralih dari PMK 117/2018 ke PMK 116/2024 dalam rangka penataan organisasi (delayering), yang mulai diimplementasikan pada Triwulan III 2026.", "id": 81}, {"cat": "OTL", "q": "Program \"Eco-Office\" yang dikelola Biromadan memberikan piagam penghargaan dengan kategori penilaian tertinggi, yaitu...", "opts": ["Silver (50-74,99%)", "Gold (75-84,99%)", "Platinum (≥85%)", "Diamond (100%)"], "ans": 2, "exp": "Program Eco-Office memberikan piagam Platinum untuk pencapaian ≥85%, Gold untuk 75-84,99%, dan Silver untuk 50-74,99%.", "id": 82}, {"cat": "Komunikasi", "q": "Aktivitas mengidentifikasi cara media membingkai suatu isu terkait Kemenkeu dalam pemberitaan disebut...", "opts": ["Framing analysis", "Employee advocacy", "Media briefing", "Strategi Dual Layer"], "ans": 0, "exp": "Framing analysis adalah bagian dari kegiatan monitoring & analisis berita/media sosial yang dilakukan Biro KLI untuk memahami cara media membingkai suatu isu.", "id": 83}, {"cat": "Komunikasi", "q": "Fungsi \"listening hub\" dalam pengelolaan komunikasi Kemenkeu merupakan bagian dari kegiatan...", "opts": ["Pengelolaan website", "Pengelolaan unjuk rasa", "Employee advocacy", "Pembentukan tim juru bicara"], "ans": 0, "exp": "Listening hub merupakan bagian dari kegiatan pengelolaan website yang mencakup publishing, quality assurance, dan pemantauan aspirasi publik.", "id": 84}, {"cat": "Komunikasi", "q": "Berikut ini adalah contoh hashtag wajib publikasi media sosial Kemenkeu, KECUALI...", "opts": ["#KemenkeuTepercaya", "#sadarAPBN", "#UangKita", "#BebasKorupsi2030"], "ans": 3, "exp": "Hashtag wajib publikasi medsos Kemenkeu antara lain #KemenkeuTepercaya, #sadarAPBN, dan #UangKita — \"#BebasKorupsi2030\" bukan salah satu hashtag resmi tersebut.", "id": 85}, {"cat": "Komunikasi", "q": "Bagian pada Biro Komunikasi dan Layanan Informasi (KLI) yang khusus menangani pengelolaan data dan layanan informasi publik adalah...", "opts": ["Manajemen Strategi Komunikasi", "Manajemen Publikasi", "Manajemen Pengelolaan Data dan Layanan Informasi", "Manajemen Hubungan Media dan Kelembagaan Masyarakat"], "ans": 2, "exp": "Struktur 6 Bagian Biro KLI mencakup Manajemen Strategi Komunikasi, Manajemen Publikasi, Manajemen Hubungan Kelembagaan Negara, Manajemen Hubungan Media & Kelembagaan Masyarakat, Manajemen Pengelolaan Data & Layanan Informasi, serta Manajemen Sistem Informasi & Edukasi Publik.", "id": 86}, {"cat": "Komunikasi", "q": "Kategori isu yang ditangani dalam Pengelolaan Isu (Lampiran H KMK No. 222/2023) mencakup hal-hal berikut, KECUALI...", "opts": ["Kebijakan fiskal/kekayaan negara", "Pelanggaran kode etik/disiplin", "Ancaman citra/reputasi", "Penentuan arah kebijakan moneter Bank Indonesia"], "ans": 3, "exp": "Kategori isu yang ditangani mencakup kebijakan fiskal/kekayaan negara, isu tusi & figur pejabat, pelanggaran kode etik/disiplin, ancaman citra/reputasi, perhatian khusus pimpinan, dan ancaman pencapaian visi-misi — bukan kebijakan moneter BI yang di luar kewenangan Kemenkeu.", "id": 87}, {"cat": "Komunikasi", "q": "Tujuan penerapan Strategi Dual Layer oleh Biro KLI adalah...", "opts": ["Menjaga kredibilitas pasar dan kepastian hukum-kelembagaan tanpa saling mendelegitimasi", "Mengurangi jumlah kanal komunikasi", "Menghapus keterlibatan juru bicara", "Menutup akses informasi ke publik"], "ans": 0, "exp": "Strategi Dual Layer menjalankan dua entitas operasional komunikasi secara simultan untuk menjaga kredibilitas pasar dan kepastian hukum-kelembagaan tanpa saling mendelegitimasi.", "id": 88}, {"cat": "Komunikasi", "q": "Kegiatan Employee Advocacy pada KMK No. 222/2023 turut mencakup...", "opts": ["Pembentukan tim serta pembinaan dan dukungan bagi pegawai", "Penetapan tarif layanan BLU", "Pengangkatan hakim pajak", "Pengelolaan BMN"], "ans": 0, "exp": "Employee Advocacy mencakup mekanisme, alur kerja, pedoman dasar, pembinaan & dukungan bagi pegawai, serta pembentukan tim pelaksana.", "id": 89}, {"cat": "Komunikasi", "q": "Perencanaan kegiatan kehumasan dan penganggaran merupakan tahap ke berapa dalam 5 tahap Proses Komunikasi KMK No. 222/2023?", "opts": ["Tahap pertama", "Tahap kedua", "Tahap ketiga", "Tahap kelima"], "ans": 1, "exp": "5 tahap Proses Komunikasi: (1) perencanaan komunikasi, (2) perencanaan kegiatan kehumasan & penganggaran, (3) pelaksanaan, (4) pemantauan, (5) evaluasi.", "id": 90}, {"cat": "Komunikasi", "q": "Urutan evaluasi komunikasi menurut KMK No. 222/2023, dari yang paling dasar hingga paling strategis, adalah...", "opts": ["Input → output → outtake → outcome → impact", "Impact → outcome → outtake → output → input", "Outcome → input → output → impact → outtake", "Output → input → impact → outcome → outtake"], "ans": 0, "exp": "Evaluasi komunikasi berjenjang dari input, output, outtake, outcome, hingga impact sebagai indikator paling strategis.", "id": 91}, {"cat": "Komunikasi", "q": "Pihak yang terlibat dalam pengelolaan isu komunikasi Kemenkeu mencakup unsur-unsur berikut, KECUALI...", "opts": ["Menteri Keuangan dan Wakil Menteri Keuangan", "Juru bicara dan satgas krisis", "Pelaksana komunikasi tingkat Kementerian, I/II, BLU, dan BUMN", "Duta Besar negara sahabat"], "ans": 3, "exp": "Pihak yang terlibat dalam pengelolaan isu mencakup Menkeu, Wamenkeu, pimpinan unit eselon I/Non Eselon, juru bicara, satgas krisis, dan pelaksana komunikasi di berbagai tingkat — bukan Duta Besar negara sahabat.", "id": 92}, {"cat": "Teknologi Informasi", "q": "Sejarah pengembangan sistem informasi SDM Kemenkeu diawali dengan SIMPEG pada periode...", "opts": ["1990-1995", "2007-2009", "2014-2016", "2022-2024"], "ans": 1, "exp": "Sejarah MISDM: 2007-2009 pengembangan SIMPEG; 2014 pertukaran/sinkronisasi data antar unit eselon I; 2022-2024 HRIS menjadi backbone Kemenkeu Digital.", "id": 93}, {"cat": "Teknologi Informasi", "q": "Arah transformasi HRIS Kemenkeu ke depan mencakup hal-hal berikut, KECUALI...", "opts": ["Analitik data dan kecerdasan buatan (AI)", "Migrasi ke cloud dan mobile", "Business continuity management", "Penghapusan seluruh data pegawai lama"], "ans": 3, "exp": "Arah transformasi HRIS mencakup analitik data & AI, migrasi cloud/mobile, big data untuk keputusan HR, chatbot helpdesk, dan business continuity management — bukan penghapusan data pegawai lama.", "id": 94}, {"cat": "Teknologi Informasi", "q": "Target pengembangan sistem informasi SDM Kemenkeu ke depan yang disebut sebagai \"Leading Practices\" adalah...", "opts": ["OSDM 17 modul", "SIMPEG generasi ke-5", "HRIS versi mobile saja", "SIMPEDOS 2.0"], "ans": 0, "exp": "Target pengembangan ke depan adalah OSDM dengan 17 modul sebagai bentuk Leading Practices dalam pengelolaan data dan informasi SDM.", "id": 95}, {"cat": "Teknologi Informasi", "q": "Dasar hukum utama Manajemen Data dan Informasi SDM (MISDM) di Kemenkeu adalah...", "opts": ["PMK No. 6 Tahun 2015", "PMK No. 164 Tahun 2021", "PMK No. 40 Tahun 2024", "PMK No. 115 Tahun 2020"], "ans": 0, "exp": "PMK No. 6 Tahun 2015 tentang Pengelolaan Sistem Informasi SDM menjadi dasar hukum utama MISDM, didukung SE-24/MK.1/2018 dan SE-20/MK.1/2019.", "id": 96}, {"cat": "Teknologi Informasi", "q": "Surat Edaran yang mewajibkan pegawai mengunggah dokumen kepegawaian ke HRIS adalah...", "opts": ["SE-24/MK.1/2018", "SE-20/MK.1/2019", "SE-44/MK.1/2020", "SE-6/MK.1/2019"], "ans": 0, "exp": "SE-24/MK.1/2018 mewajibkan pegawai mengunggah dokumen kepegawaian ke HRIS, sedangkan SE-20/MK.1/2019 mewajibkan verifikasi berkala data SDM.", "id": 97}, {"cat": "Teknologi Informasi", "q": "Selain mengelola tindak lanjut penugasan pimpinan, aplikasi KOLASE juga berfungsi untuk...", "opts": ["Menghitung tunjangan kinerja pegawai", "Capture aktivitas Tim Pendampingan Pimpinan (Tim Delivery Unit) dan penyusunan bahan pimpinan", "Mengelola BMN Kemenkeu", "Menjadi sistem akuntansi keuangan negara"], "ans": 1, "exp": "Selain mengelola tindak lanjut penugasan dari rapat/disposisi, KOLASE juga berfungsi untuk capture aktivitas Tim Delivery Unit dan penyusunan bahan pimpinan.", "id": 98}, {"cat": "Teknologi Informasi", "q": "Pada fase \"Ongoing Event\" dalam Situation Room Pushaka, tugas yang dilakukan mencakup...", "opts": ["Penyusunan laporan harian pasca-kegiatan", "Operator vicon, manager on duty, dan pemantauan kegiatan", "Pengarsipan dokumen jangka panjang", "Perencanaan anggaran tahunan"], "ans": 1, "exp": "Fase Ongoing Event mencakup operasional real-time seperti operator vicon, manager on duty, dan pemantauan kegiatan, berbeda dengan Pre-event (info bahan/jadwal) dan Post-event (laporan & dokumentasi).", "id": 99}, {"cat": "Teknologi Informasi", "q": "PILAR SDM sebagai layanan online permintaan arsip berkas perseorangan pegawai merupakan singkatan dari...", "opts": ["Pusat Informasi, Layanan dan Respon Biro SDM", "Pusat Integrasi Layanan Arsip dan Rekrutmen", "Portal Informasi Layanan Arsip SDM", "Pengelolaan Informasi Layanan Aparatur dan Regulasi"], "ans": 0, "exp": "PILAR SDM adalah singkatan dari Pusat Informasi, Layanan dan Respon Biro SDM, yaitu layanan online untuk permintaan arsip berkas perseorangan pegawai.", "id": 100}];
+
+const CATS = [];
+QUESTIONS.forEach(function(q){ if(CATS.indexOf(q.cat) === -1) CATS.push(q.cat); });
+
+let selectedCats = new Set(CATS);
+let pool = [];
+let idx = 0;
+let answers = {};
+let score = 0;
+
+const rumpunGrid = document.getElementById('rumpunGrid');
+const selectTotal = document.getElementById('selectTotal');
+const badgeRow = document.getElementById('badgeRow');
+
+function countFor(cat){ return QUESTIONS.filter(function(q){return q.cat===cat;}).length; }
+
+function renderBadges(){
+  badgeRow.innerHTML = CATS.map(function(c){return '<span class="badge">'+c+' &middot; '+countFor(c)+'</span>';}).join('');
+}
+
+function renderRumpunGrid(){
+  rumpunGrid.innerHTML = '';
+  CATS.forEach(function(cat){
+    const div = document.createElement('div');
+    div.className = 'rumpun-chip' + (selectedCats.has(cat) ? ' active' : '');
+    div.innerHTML = '<span>'+cat+'</span><span class="count">'+countFor(cat)+' soal</span>';
+    div.onclick = function(){
+      if(selectedCats.has(cat)){ selectedCats.delete(cat); }
+      else { selectedCats.add(cat); }
+      renderRumpunGrid();
+      updateSelectTotal();
+    };
+    rumpunGrid.appendChild(div);
+  });
+}
+
+function updateSelectTotal(){
+  const total = QUESTIONS.filter(function(q){return selectedCats.has(q.cat);}).length;
+  selectTotal.textContent = total + ' soal dipilih';
+}
+
+renderBadges();
+renderRumpunGrid();
+updateSelectTotal();
+
+document.getElementById('startBtn').onclick = function(){
+  if(selectedCats.size===0){ alert('Pilih minimal satu rumpun soal.'); return; }
+  pool = QUESTIONS.filter(function(q){return selectedCats.has(q.cat);});
+  idx = 0; answers = {}; score = 0;
+  document.getElementById('setupScreen').style.display='none';
+  document.getElementById('resultWrap').style.display='none';
+  document.getElementById('quizWrap').style.display='block';
+  renderQuestion();
+};
+
+document.getElementById('quitBtn').onclick = function(){
+  document.getElementById('quizWrap').style.display='none';
+  document.getElementById('resultWrap').style.display='none';
+  document.getElementById('setupScreen').style.display='block';
+};
+
+document.getElementById('retryBtn').onclick = function(){
+  document.getElementById('resultWrap').style.display='none';
+  document.getElementById('setupScreen').style.display='block';
+};
+
+const LETTERS = ['A','B','C','D','E'];
+
+function renderQuestion(){
+  const q = pool[idx];
+  document.getElementById('topbarPos').textContent = 'Soal ' + (idx+1) + ' / ' + pool.length;
+  document.getElementById('topbarCat').textContent = 'Rumpun: ' + q.cat;
+  document.getElementById('topbarScore').textContent = 'Benar: ' + score;
+  document.getElementById('progressFill').style.width = ((idx)/pool.length*100) + '%';
+  document.getElementById('qTag').textContent = q.cat + ' \u00b7 Soal #' + q.id;
+  document.getElementById('qText').textContent = q.q;
+
+  const wrap = document.getElementById('optionsWrap');
+  wrap.innerHTML = '';
+  const existing = answers[q.id];
+
+  q.opts.forEach(function(opt, i){
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.innerHTML = '<span class="letter">'+LETTERS[i]+'</span><span>'+opt+'</span>';
+    if(existing){
+      btn.classList.add('locked');
+      if(i === q.ans) btn.classList.add('correct');
+      if(i === existing.chosen && i !== q.ans) btn.classList.add('wrong');
+      if(i !== q.ans && i !== existing.chosen) btn.classList.add('dim');
+    } else {
+      btn.onclick = function(){ selectOption(i); };
+    }
+    wrap.appendChild(btn);
+  });
+
+  const explainBox = document.getElementById('explainBox');
+  if(existing){
+    explainBox.classList.add('show');
+    explainBox.innerHTML = '<b>' + (existing.correct ? 'Benar.' : 'Kurang tepat.') + '</b> ' + q.exp;
+  } else {
+    explainBox.classList.remove('show');
+    explainBox.innerHTML = '';
+  }
+
+  document.getElementById('prevBtn').disabled = idx===0;
+  document.getElementById('nextBtn').disabled = !existing;
+  document.getElementById('nextBtn').textContent = (idx===pool.length-1) ? 'Lihat Hasil \u2192' : 'Selanjutnya \u2192';
+}
+
+function selectOption(i){
+  const q = pool[idx];
+  const correct = (i === q.ans);
+  answers[q.id] = {chosen:i, correct:correct};
+  if(correct) score++;
+  renderQuestion();
+}
+
+document.getElementById('nextBtn').onclick = function(){
+  if(idx < pool.length-1){ idx++; renderQuestion(); }
+  else { showResult(); }
+};
+document.getElementById('prevBtn').onclick = function(){
+  if(idx>0){ idx--; renderQuestion(); }
+};
+
+function showResult(){
+  document.getElementById('quizWrap').style.display='none';
+  document.getElementById('resultWrap').style.display='block';
+  document.getElementById('resultScore').textContent = score+'/'+pool.length;
+  const pct = Math.round(score/pool.length*100);
+  document.getElementById('resultSub').textContent = 'Anda menjawab benar ' + score + ' dari ' + pool.length + ' soal (' + pct + '%).';
+
+  const byCat = {};
+  pool.forEach(function(q){
+    if(!byCat[q.cat]) byCat[q.cat] = {correct:0, total:0};
+    byCat[q.cat].total++;
+    if(answers[q.id] && answers[q.id].correct) byCat[q.cat].correct++;
+  });
+
+  const grid = document.getElementById('breakdownGrid');
+  grid.innerHTML = Object.keys(byCat).map(function(cat){
+    const d = byCat[cat];
+    const p = Math.round(d.correct/d.total*100);
+    return '<div class="bd-item">'+
+      '<div class="bd-name"><span>'+cat+'</span><span>'+d.correct+'/'+d.total+'</span></div>'+
+      '<div class="bd-bar"><div class="bd-bar-fill" style="width:'+p+'%"></div></div>'+
+    '</div>';
+  }).join('');
+}
+</script>
+</body>
+</html>
